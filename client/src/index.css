@@ -1,0 +1,756 @@
+/* 1. FONTS & IMPORT --------------------------------------------------------
+   Load Inter + Space Grotesk in index.html (<link>) or uncomment:
+   @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap");
+--------------------------------------------------------------------------- */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. DESIGN TOKENS ---------------------------------------------------------
+   Light mode = :root, dark mode = .dark (toggled on <html>).
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #f7f5ff;
+  --surface: #ffffff;
+  --surface-2: #efeaff;
+  --text: #0e0b24;
+  --muted: #5b5780;
+  --border: #ddd6fb;
+  --accent: #7c3aed; /* electric violet */
+  --accent-2: #0891b2; /* cyan highlight */
+  --accent-3: #a855f7; /* gradient mid-stop */
+  --ring: rgb(124 58 237 / 0.4);
+  --glow: rgb(124 58 237 / 0.2);
+  --dot: rgb(124 58 237 / 0.35); /* particle dots */
+  --grid: rgb(124 58 237 / 0.07); /* grid lines */
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #06050f; /* deep, rich background */
+  --surface: #0f0c22;
+  --surface-2: #171335;
+  --text: #efedff;
+  --muted: #a5a1cc;
+  --border: #2b2557;
+  --accent: #ff00aa;
+  --accent-2: #22d3ee;
+  --accent-3: #c084fc;
+  --ring: rgb(139 92 246 / 0.55);
+  --glow: rgb(139 92 246 / 0.3);
+  --dot: rgb(167 139 250 / 0.5);
+  --grid: rgb(139 92 246 / 0.1);
+  color-scheme: dark;
+}
+
+/* 3. THEME MAPPING — generates bg-bg, text-muted, border-border, etc. ----- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-display:
+    "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Animation utilities (animate-float, animate-fade-up, animate-blink) */
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease both;
+  --animate-blink: blink 1s step-end infinite;
+}
+
+/* 4. BASE ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    /* smooth theme toggling */
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--ring);
+  }
+}
+
+/* 5. LAYOUT HELPERS -------------------------------------------------------- */
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section {
+  @apply relative py-20 sm:py-28;
+}
+@utility display-title {
+  font-size: clamp(2.4rem, 1rem + 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+@utility eyebrow {
+  @apply text-sm font-semibold uppercase tracking-widest text-accent;
+}
+
+/* 6. COMPONENTS ------------------------------------------------------------ */
+
+/* Plain surface card */
+@utility card {
+  @apply rounded-2xl border border-border bg-surface shadow-sm;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Animated multi-stop gradient text */
+@utility text-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-3),
+    var(--accent-2),
+    var(--accent)
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 8s linear infinite;
+}
+
+/* Shared button base */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
+    duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+/* Gradient button: ring shadow, sheen sweep, lift on hover */
+@utility btn-primary-custom {
+  @apply btn relative isolate overflow-hidden text-white;
+  background-image: linear-gradient(
+    120deg,
+    var(--accent),
+    var(--accent-3) 45%,
+    var(--accent-2)
+  );
+  background-size: 200% 100%;
+  box-shadow:
+    0 10px 30px -10px var(--ring),
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 0 0 0 transparent;
+  transition:
+    translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.2s ease,
+    box-shadow 0.3s ease,
+    background-position 0.6s ease;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
+    translate: -120% 0;
+    transition: translate 0.7s ease;
+  }
+  &:hover {
+    translate: 0 -3px;
+    background-position: 100% 0;
+    box-shadow:
+      0 18px 40px -12px var(--ring),
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+  &:hover::after {
+    translate: 120% 0;
+  }
+  &:active {
+    translate: 0 0;
+    scale: 0.98;
+  }
+}
+
+/* Glassmorphism ghost button */
+@utility btn-ghost-custom {
+  @apply btn relative text-text;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  transition:
+    translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+  &:hover {
+    translate: 0 -3px;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    box-shadow:
+      0 14px 34px -14px var(--ring),
+      0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  &:active {
+    translate: 0 0;
+  }
+}
+
+/* Rounded badge / tag */
+@utility chip-custom {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium text-muted;
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+  border: 1px solid var(--border);
+  transition:
+    translate 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+  &:hover,
+  &[data-active="true"] {
+    translate: 0 -2px;
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+/* Form field with focus ring (works on input, textarea, select) */
+@utility input-custom {
+  @apply w-full rounded-xl px-4 py-3 text-sm text-text;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  border: 1px solid var(--border);
+  outline: 2px solid transparent; /* visible in forced-colors mode */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  &::placeholder {
+    color: color-mix(in srgb, var(--muted) 70%, transparent);
+  }
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+  &:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  &[aria-invalid="true"] {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgb(239 68 68 / 0.2);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  &:is(textarea) {
+    min-height: 7rem;
+    resize: vertical;
+  }
+}
+
+/* Backwards-compatible aliases (existing components keep working) */
+@utility btn-primary {
+  @apply btn-primary-custom;
+}
+@utility btn-ghost {
+  @apply btn-ghost-custom;
+}
+@utility chip {
+  @apply chip-custom;
+}
+@utility input {
+  @apply input-custom;
+}
+
+/* 3D tilt card with lighting shine + glowing border.
+   effects.js sets --rx / --ry (tilt) and --mx / --my (cursor %). */
+@utility card-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  @apply relative rounded-2xl bg-surface;
+  border: 1px solid var(--border);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.35s ease;
+  /* lighting shine */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      rgb(255 255 255 / 0.18),
+      transparent 45%
+    );
+    transition: opacity 0.3s ease;
+  }
+  /* glowing gradient border that follows the cursor */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      280px circle at var(--mx) var(--my),
+      var(--accent),
+      var(--accent-2) 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 0.3s ease;
+  }
+  &:hover {
+    translate: 0 -6px;
+    box-shadow:
+      0 30px 60px -28px var(--ring),
+      0 0 40px -12px var(--glow);
+    transition-duration:
+      0.12s, 0.3s, 0.3s, 0.3s, 0.35s; /* responsive while tracking */
+  }
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+/* 7. EFFECTS --------------------------------------------------------------- */
+@layer components {
+  /* Scroll progress bar — native scroll timeline, JS fallback via --scroll.
+     Markup: <div class="scroll-progress" aria-hidden="true"></div> */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 100;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--scroll, 0));
+    background: linear-gradient(
+      90deg,
+      var(--accent),
+      var(--accent-3),
+      var(--accent-2)
+    );
+    box-shadow: 0 0 12px var(--ring);
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      transform: scaleX(0);
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Ambient glow that follows the mouse (position set by effects.js).
+     Markup: <div class="mouse-glow" aria-hidden="true"></div> */
+  .mouse-glow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: min(520px, 80vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--glow), transparent 65%);
+    translate: calc(var(--cursor-x, -9999px) - 50%)
+      calc(var(--cursor-y, -9999px) - 50%);
+    transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Hero particle / grid network: drifting dots over a faded grid.
+     Markup: <div class="hero-particles" aria-hidden="true"></div> as the
+     first child of a position:relative hero section. */
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 40%,
+      #000 35%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 40%,
+      #000 35%,
+      transparent 100%
+    );
+  }
+  .hero-particles::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle,
+      var(--dot) 1.2px,
+      transparent 1.8px
+    );
+    background-size: 32px 32px;
+    animation:
+      particles-drift 40s linear infinite,
+      particles-pulse 6s ease-in-out infinite alternate;
+  }
+  .hero-particles::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Floating gradient blob. Size, colour and blur come from utilities
+     (e.g. h-80 w-80 bg-violet-600/25 blur-[100px]); .blob adds the motion.
+     Add .blob-morph for a shape-shifting outline. */
+  .blob {
+    pointer-events: none;
+    will-change: transform;
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    animation: float-blob 14s ease-in-out infinite;
+  }
+  .blob-morph {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    animation:
+      float-blob 14s ease-in-out infinite,
+      blob-morph 20s ease-in-out infinite alternate;
+  }
+
+  /* Magnetic: element drifts toward the cursor (effects.js sets --tx/--ty).
+     Uses `transform`, so it composes with Tailwind's translate utilities.
+     Markup: <a class="btn-primary-custom magnetic" data-strength="0.35"> */
+  .magnetic {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+
+  /* Infinite tech-stack marquee. Duplicate the items once inside the track.
+     <div class="marquee"><div class="marquee-track">…items… …copy…</div></div> */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 30s) linear infinite;
+    will-change: transform;
+  }
+  .marquee-track > * {
+    flex: none;
+    margin-inline-end: var(--marquee-gap, 3rem);
+  }
+  .marquee-track.is-reverse {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-track,
+  .marquee-track:focus-within {
+    animation-play-state: paused;
+  }
+
+  /* Scroll-triggered reveal. Native view() timeline where supported,
+     otherwise effects.js adds .is-visible via IntersectionObserver.
+     Direction helpers: .reveal-left  .reveal-right  .reveal-zoom */
+  .reveal-left {
+    --reveal-x: -40px;
+    --reveal-y: 0px;
+  }
+  .reveal-right {
+    --reveal-x: 40px;
+    --reveal-y: 0px;
+  }
+  .reveal-zoom {
+    --reveal-y: 0px;
+    --reveal-scale: 0.92;
+  }
+  .reveal-on-scroll {
+    opacity: 0;
+    translate: var(--reveal-x, 0px) var(--reveal-y, 40px);
+    scale: var(--reveal-scale, 1);
+    transition:
+      opacity 0.8s ease,
+      translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      transition: none;
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* 8. KEYFRAMES ------------------------------------------------------------- */
+@keyframes gradient-shift {
+  to {
+    background-position: 300% center;
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes float-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -40px) scale(1.08);
+  }
+}
+@keyframes blob-morph {
+  to {
+    border-radius: 58% 42% 37% 63% / 56% 59% 41% 44%;
+  }
+}
+@keyframes particles-drift {
+  to {
+    background-position: 32px 64px; /* multiples of tile size = seamless */
+  }
+}
+@keyframes particles-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: var(--reveal-x, 0px) var(--reveal-y, 40px);
+    scale: var(--reveal-scale, 1);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 9. RESPONSIVE & ACCESSIBILITY ------------------------------------------- */
+
+/* Small screens: lighter effects, faster marquee, smaller particle grid */
+@media (max-width: 640px) {
+  .marquee-track {
+    --marquee-duration: 22s;
+    --marquee-gap: 2rem;
+  }
+  .hero-particles::before {
+    background-size: 24px 24px;
+  }
+  .hero-particles::after {
+    background-size: 48px 48px;
+  }
+  .blob {
+    opacity: 0.8;
+  }
+}
+
+/* Touch devices: no hover-driven effects */
+@media (hover: none) {
+  .mouse-glow {
+    display: none;
+  }
+  .card-3d {
+    transform: none;
+  }
+  .card-3d:hover {
+    translate: 0 0;
+  }
+  .magnetic {
+    transform: none;
+  }
+}
+
+/* Windows high-contrast: keep controls visible */
+@media (forced-colors: active) {
+  .btn-primary-custom,
+  .btn-ghost-custom,
+  .chip-custom,
+  .card-3d {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Reduced motion: no looping or pointer-driven movement; content visible */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scroll-progress {
+    animation-duration: auto !important; /* keep scroll-linked bar working */
+  }
+  .mouse-glow {
+    display: none;
+  }
+  .blob,
+  .blob-morph {
+    animation: none;
+  }
+  .hero-particles::before {
+    animation: none;
+  }
+  .magnetic,
+  .card-3d {
+    transform: none;
+  }
+  .card-3d:hover {
+    translate: 0 0;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+/* Colourful name: gradient flows left to right */
+@keyframes name-flow {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.text-rainbow {
+  background-image: linear-gradient(
+    90deg,
+    #22d3ee,
+    #60a5fa,
+    #a78bfa,
+    #f472b6,
+    #fbbf24,
+    #34d399,
+    #22d3ee
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-flow 6s linear infinite;
+  filter: drop-shadow(0 0 14px rgb(34 211 238 / 0.35));
+}
