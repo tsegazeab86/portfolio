@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const PROJECT_CATEGORIES = ['Full-Stack', 'Frontend', 'Backend', 'API'];
+const PROJECT_CATEGORIES = ['Full-Stack', 'Frontend', 'Backend', 'API', 'Web Development', 'Web App'];
 
 const projectSchema = new mongoose.Schema(
   {

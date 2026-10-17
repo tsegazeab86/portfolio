@@ -22,13 +22,14 @@ export default function Home() {
   return (
     <PageTransition>
       <Hero />
+    
       <About />
       <Skills />
       <Projects />
       <Experience />
       <Education />
       <Services />
-      
+  
       <Contact />
     </PageTransition>
   )

@@ -1,13 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, CheckCircle2, Loader2, Mail, MapPin, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, ExternalLink, Loader2, Mail, MapPin, Send } from 'lucide-react'
 import { useState } from 'react'
-import { GithubIcon, LinkedinIcon } from '../components/BrandIcons.jsx'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { profile } from '../data/profile'
 import { getErrorMessage, portfolioApi } from '../services/api'
 
-const initial = { name: '', email: '', subject: '', message: '', website: '' }
+const initial = { name: '', email: '', message: '', website: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 function validateContact(v) {
@@ -15,27 +15,9 @@ function validateContact(v) {
   const name = v.name.trim()
   if (name.length < 2 || name.length > 80) e.name = 'Name must be 2–80 characters.'
   if (!EMAIL_RE.test(v.email.trim())) e.email = 'Enter a valid email address.'
-  if (v.subject.trim().length > 150) e.subject = 'Subject must be at most 150 characters.'
   const msg = v.message.trim()
   if (msg.length < 10 || msg.length > 3000) e.message = 'Message must be 10–3000 characters.'
   return e
-}
-
-const channels = [
-  { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
-  { icon: GithubIcon, label: 'GitHub', value: profile.github.replace('https://', ''), href: profile.github },
-  { icon: LinkedinIcon, label: 'LinkedIn', value: 'Connect on LinkedIn', href: profile.linkedin },
-  { icon: MapPin, label: 'Location', value: profile.location },
-]
-
-function Field({ id, label, error, children }) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">{label}</label>
-      {children}
-      {error && <p id={`${id}-error`} className="text-xs text-red-500">{error}</p>}
-    </div>
-  )
 }
 
 export default function Contact() {
@@ -62,98 +44,209 @@ export default function Contact() {
       const res = await portfolioApi.sendMessage({
         name: values.name.trim(),
         email: values.email.trim(),
-        subject: values.subject.trim(),
         message: values.message.trim(),
         website: values.website,
       })
       setValues(initial)
-      setStatus({ type: 'success', message: res.message })
+      setStatus({ type: 'success', message: res.message || 'Message sent successfully!' })
     } catch (err) {
       if (err.response?.data?.errors) setErrors(err.response.data.errors)
       setStatus({ type: 'error', message: getErrorMessage(err) })
     }
   }
 
-  const inputProps = (name) => ({
-    id: name,
-    name,
-    value: values[name],
-    onChange,
-    'aria-invalid': !!errors[name],
-    'aria-describedby': errors[name] ? `${name}-error` : undefined,
-    className: `input ${errors[name] ? 'border-red-500' : ''}`,
-  })
+  const locationQuery = encodeURIComponent(profile.location || 'Injibara, Ethiopia')
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${locationQuery}`
+
+  const channels = [
+    {
+      icon: Mail,
+      label: 'Email',
+      value: profile.email || 'tsegaye@example.com',
+      href: `mailto:${profile.email}`,
+      hoverStyle: 'hover:border-cyan-500/50 hover:shadow-cyan-500/10',
+      badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
+    },
+    {
+      icon: FaGithub,
+      label: 'GitHub',
+      value: profile.github ? profile.github.replace('https://', '') : 'github.com/tsegazeab86',
+      href: profile.github || 'https://github.com/tsegazeab86',
+      hoverStyle: 'hover:border-slate-500/50 hover:shadow-slate-500/10',
+      badgeColor: 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700',
+    },
+    {
+      icon: FaLinkedin,
+      label: 'LinkedIn',
+      value: 'Connect on LinkedIn',
+      href: profile.linkedin || 'https://www.linkedin.com/in/tsegish86/',
+      hoverStyle: 'hover:border-blue-500/50 hover:shadow-blue-500/10',
+      badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: profile.location || 'Injibara, Ethiopia',
+      href: mapsUrl,
+      hoverStyle: 'hover:border-fuchsia-500/50 hover:shadow-fuchsia-500/10',
+      badgeColor: 'bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-500/20',
+      isExternal: true,
+    },
+  ]
 
   return (
-    <section id="contact" className="section">
-      <div className="container-x">
-        <SectionHeading eyebrow="Contact" title="Let's build something together" description="Have a project, internship, or idea? Send me a message and I'll get back to you." />
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+    <section id="contact" className="relative py-20 bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-hidden">
+      {/* Background Ambient Glow Accent */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none -z-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Let's build something together"
+          description="Have a project, internship opportunity, or technical inquiry? Drop me a message and let's turn ideas into code."
+        />
+
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] items-start pt-6">
+          
+          {/* LEFT COLUMN: CHANNELS */}
           <Reveal direction="left" className="flex flex-col gap-4">
-            {channels.map(({ icon: Icon, label, value, href }) => {
-              const content = (
-                <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent"><Icon size={20} /></span>
+            {channels.map(({ icon: Icon, label, value, href, hoverStyle, badgeColor, isExternal }) => (
+              <a
+                key={label}
+                href={href}
+                target={isExternal || href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className={`group relative flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 backdrop-blur-md transition-all duration-300 shadow-sm dark:shadow-md ${hoverStyle} hover:-translate-y-0.5`}
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl border ${badgeColor} transition-transform duration-300 group-hover:scale-105`}>
+                    <Icon size={20} />
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
-                    <p className="truncate font-medium">{value}</p>
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</p>
+                    <p className="truncate font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                      {value}
+                    </p>
                   </div>
-                </>
-              )
-              return href ? (
-                <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="card flex items-center gap-4 p-4 transition hover:-translate-y-1 hover:border-accent">
-                  {content}
-                </a>
-              ) : (
-                <div key={label} className="card flex items-center gap-4 p-4">{content}</div>
-              )
-            })}
+                </div>
+
+                <ExternalLink size={16} className="text-slate-400 dark:text-slate-500 opacity-0 group-hover:opacity-100 group-hover:text-cyan-500 transition-all duration-300 shrink-0 ml-2" />
+              </a>
+            ))}
           </Reveal>
 
+          {/* RIGHT COLUMN: CONTACT FORM */}
           <Reveal direction="right">
-            <form onSubmit={onSubmit} noValidate className="card flex flex-col gap-5 p-6 sm:p-8">
+            <form
+              onSubmit={onSubmit}
+              noValidate
+              className="relative flex flex-col gap-5 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-slate-950/80 backdrop-blur-xl shadow-xl dark:shadow-2xl shadow-slate-200/50 dark:shadow-black/40 transition-colors duration-500"
+            >
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field id="name" label="Name" error={errors.name}>
-                  <input {...inputProps('name')} autoComplete="name" placeholder="Your name" maxLength={80} />
-                </Field>
-                <Field id="email" label="Email" error={errors.email}>
-                  <input {...inputProps('email')} type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} />
-                </Field>
-              </div>
-              <Field id="subject" label="Subject (optional)" error={errors.subject}>
-                <input {...inputProps('subject')} placeholder="Project inquiry" maxLength={150} />
-              </Field>
-              <Field id="message" label="Message" error={errors.message}>
-                <textarea {...inputProps('message')} rows={5} placeholder="Tell me about your project..." maxLength={3000} />
-              </Field>
-              <div aria-hidden="true" className="absolute -left-[9999px]">
-                <label htmlFor="website">Website</label>
-                <input id="website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={onChange} />
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="name" className="text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Name <span className="text-cyan-500">*</span>
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    value={values.name}
+                    onChange={onChange}
+                    autoComplete="name"
+                    placeholder="Your name"
+                    maxLength={80}
+                    className={`w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-900/90 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all duration-300 outline-none ${
+                      errors.name
+                        ? 'border-red-500 focus:border-red-500 ring-2 ring-red-500/20'
+                        : 'border-slate-200 dark:border-slate-800 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20'
+                    }`}
+                  />
+                  {errors.name && <p className="text-xs text-red-500 dark:text-red-400 mt-0.5">{errors.name}</p>}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="email" className="text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Email <span className="text-cyan-500">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={values.email}
+                    onChange={onChange}
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    maxLength={254}
+                    className={`w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-900/90 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all duration-300 outline-none ${
+                      errors.email
+                        ? 'border-red-500 focus:border-red-500 ring-2 ring-red-500/20'
+                        : 'border-slate-200 dark:border-slate-800 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20'
+                    }`}
+                  />
+                  {errors.email && <p className="text-xs text-red-500 dark:text-red-400 mt-0.5">{errors.email}</p>}
+                </div>
               </div>
 
-              <button type="submit" className="btn-primary self-start" disabled={status.type === 'loading'}>
-                {status.type === 'loading' ? <><Loader2 size={16} className="animate-spin" /> Sending...</> : <><Send size={16} /> Send message</>}
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="message" className="text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  Message <span className="text-cyan-500">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  value={values.message}
+                  onChange={onChange}
+                  placeholder="Tell me about your project, timeline, or position details..."
+                  maxLength={3000}
+                  className={`w-full px-4 py-3 rounded-xl border bg-slate-50 dark:bg-slate-900/90 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all duration-300 outline-none resize-none ${
+                    errors.message
+                      ? 'border-red-500 focus:border-red-500 ring-2 ring-red-500/20'
+                      : 'border-slate-200 dark:border-slate-800 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20'
+                  }`}
+                />
+                {errors.message && <p className="text-xs text-red-500 dark:text-red-400 mt-0.5">{errors.message}</p>}
+              </div>
+
+              <button
+                type="submit"
+                disabled={status.type === 'loading'}
+                className="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-indigo-600 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 self-start"
+              >
+                {status.type === 'loading' ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin text-cyan-200" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                  </>
+                )}
               </button>
 
               <AnimatePresence mode="wait">
                 {(status.type === 'success' || status.type === 'error') && (
-                  <motion.p
+                  <motion.div
                     key={status.type + status.message}
-                    role={status.type === 'error' ? 'alert' : 'status'}
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className={`flex items-center gap-2 rounded-xl px-4 py-3 text-sm ${
-                      status.type === 'success' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'
+                    className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-xs font-mono border ${
+                      status.type === 'success'
+                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                        : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30'
                     }`}
                   >
-                    {status.type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
-                    {status.message}
-                  </motion.p>
+                    {status.type === 'success' ? <CheckCircle2 size={16} className="shrink-0" /> : <AlertCircle size={16} className="shrink-0" />}
+                    <span>{status.message}</span>
+                  </motion.div>
                 )}
               </AnimatePresence>
             </form>
           </Reveal>
+
         </div>
       </div>
     </section>

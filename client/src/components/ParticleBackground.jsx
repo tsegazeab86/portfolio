@@ -1,99 +1,94 @@
 import { useEffect, useRef } from 'react'
 
-// Drifting dots joined by lines; they move away from the mouse.
-export default function ParticleBackground() {
-  const ref = useRef(null)
+export default function ParticlesBackground() {
+  const canvasRef = useRef(null)
 
   useEffect(() => {
-    const canvas = ref.current
+    const canvas = canvasRef.current
+    if (!canvas) return
     const ctx = canvas.getContext('2d')
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const mouse = { x: -999, y: -999 }
-    let w, h, dots = [], raf, visible = true
 
-    const resize = () => {
-      const r = canvas.parentElement.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      w = r.width
-      h = r.height
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.min(90, Math.floor((w * h) / 14000))
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        r: Math.random() * 1.5 + 1,
-      }))
+    let animationFrameId
+    let width = (canvas.width = canvas.offsetWidth)
+    let height = (canvas.height = canvas.offsetHeight)
+
+    // Handle window resizing
+    const handleResize = () => {
+      if (!canvas) return
+      width = canvas.width = canvas.offsetWidth
+      height = canvas.height = canvas.offsetHeight
+    }
+    window.addEventListener('resize', handleResize)
+
+    // Particle Configuration
+    const particleCount = Math.floor((width * height) / 15000) // Responsive density
+    const particles = []
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6, // Horizontal speed
+        vy: (Math.random() - 0.5) * 0.6, // Vertical speed
+        radius: Math.random() * 1.5 + 0.8, // Size
+        color: Math.random() > 0.5 ? 'rgba(6, 182, 212, 0.7)' : 'rgba(168, 85, 247, 0.7)', // Cyan / Purple
+      })
     }
 
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h)
-      for (let i = 0; i < dots.length; i++) {
-        const p = dots[i]
+    // Animation Loop
+    const render = () => {
+      ctx.clearRect(0, 0, width, height)
+
+      particles.forEach((p, index) => {
         p.x += p.vx
         p.y += p.vy
-        if (p.x < 0 || p.x > w) p.vx *= -1
-        if (p.y < 0 || p.y > h) p.vy *= -1
 
-        // push away from the mouse
-        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y)
-        if (dm < 130) {
-          p.x += ((p.x - mouse.x) / dm) * 1.8
-          p.y += ((p.y - mouse.y) / dm) * 1.8
-        }
+        // Bounce off screen edges
+        if (p.x < 0 || p.x > width) p.vx *= -1
+        if (p.y < 0 || p.y > height) p.vy *= -1
 
+        // Draw particle dot
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = 'rgba(147, 197, 253, 0.8)' // light blue dots
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
+        ctx.fillStyle = p.color
+        ctx.shadowBlur = 8
+        ctx.shadowColor = p.color
         ctx.fill()
+        ctx.shadowBlur = 0 // Reset shadow for performance
 
-        // lines to nearby dots
-        for (let j = i + 1; j < dots.length; j++) {
-          const q = dots[j]
-          const d = Math.hypot(p.x - q.x, p.y - q.y)
-          if (d < 120) {
+        // Connect nearby particles with subtle constellation lines
+        for (let j = index + 1; j < particles.length; j++) {
+          const p2 = particles[j]
+          const dx = p.x - p2.x
+          const dy = p.y - p2.y
+          const dist = Math.sqrt(dx * dx + dy * dy)
+
+          if (dist < 100) {
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
-            ctx.lineTo(q.x, q.y)
-            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - d / 120) * 0.35})` // violet lines
-            ctx.lineWidth = 1
+            ctx.lineTo(p2.x, p2.y)
+            ctx.strokeStyle = `rgba(100, 116, 139, ${0.15 * (1 - dist / 100)})`
+            ctx.lineWidth = 0.5
             ctx.stroke()
           }
         }
-      }
-      if (!still && visible) raf = requestAnimationFrame(draw)
+      })
+
+      animationFrameId = requestAnimationFrame(render)
     }
 
-    const onMove = (e) => {
-      const r = canvas.getBoundingClientRect()
-      mouse.x = e.clientX - r.left
-      mouse.y = e.clientY - r.top
-    }
+    render()
 
-    // pause when the hero is scrolled out of view
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible && !still) {
-        cancelAnimationFrame(raf)
-        raf = requestAnimationFrame(draw)
-      }
-    })
-
-    resize()
-    draw()
-    io.observe(canvas)
-    window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', onMove)
     return () => {
-      cancelAnimationFrame(raf)
-      io.disconnect()
-      window.removeEventListener('resize', resize)
-      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('resize', handleResize)
+      cancelAnimationFrame(animationFrameId)
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none z-0"
+    />
+  )
 }

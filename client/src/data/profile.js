@@ -1,14 +1,10 @@
-// Static identity details. Dynamic content (projects, skills, experience, education) comes from the API.
 export const profile = {
     name: 'Tsegaye',
-  role: 'Full-Stack Web Developer',
-  // Words shown by the typing effect in the hero.
   roles: [  'MERN Stack Developer',  'Computer Scientist'],
   
   email: 'tsegazeab860@gmail.com',
     cv: '/cv/Tsega-Zeab-CV.pdf',
   github: 'https://github.com/tsegazeab86',
-  // TODO: replace with your LinkedIn profile URL.
   linkedin: 'https://www.linkedin.com/in/tsegish86/',
   tagline: 'I build fast, responsive, and secure web applications with the MERN stack.',
   bio: [

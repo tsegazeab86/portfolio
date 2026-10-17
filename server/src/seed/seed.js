@@ -6,7 +6,6 @@ async function run() {
   let pool;
 
   try {
-    // Connect to MySQL
     pool = await connectDB();
 
     const tables = {
@@ -16,7 +15,6 @@ async function run() {
       education: data.education,
     };
 
-    // Validate exported arrays
     for (const [name, records] of Object.entries(tables)) {
       if (!Array.isArray(records)) {
         throw new Error(
@@ -25,13 +23,9 @@ async function run() {
       }
     }
 
-    // Check that all expected MySQL tables exist.
     for (const table of Object.keys(tables)) {
       await pool.query(`SELECT 1 FROM \`${table}\` LIMIT 0`);
-    }
-
-    // WARNING: This removes existing records from these tables.
-    // Use a database backup before running if you have important data.
+    } 
     await pool.query('SET FOREIGN_KEY_CHECKS = 0');
 
     try {
@@ -42,7 +36,6 @@ async function run() {
       await pool.query('SET FOREIGN_KEY_CHECKS = 1');
     }
 
-    // Insert projects
     for (const p of data.projects) {
       await pool.execute(
         `INSERT INTO projects
@@ -65,7 +58,6 @@ async function run() {
       );
     }
 
-    // Insert skills
     for (const s of data.skills) {
       await pool.execute(
         `INSERT INTO skills
@@ -80,7 +72,6 @@ async function run() {
       );
     }
 
-    // Insert experience
     for (const x of data.experience) {
       await pool.execute(
         `INSERT INTO experience

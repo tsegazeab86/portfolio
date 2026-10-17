@@ -1,49 +1,57 @@
-/* 1. FONTS & IMPORT --------------------------------------------------------
-   Load Inter + Space Grotesk in index.html (<link>) or uncomment:
-   @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap");
---------------------------------------------------------------------------- */
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 2. DESIGN TOKENS ---------------------------------------------------------
-   Light mode = :root, dark mode = .dark (toggled on <html>).
---------------------------------------------------------------------------- */
 :root {
-  --bg: #f7f5ff;
+  --bg: #f6f4ff;
   --surface: #ffffff;
-  --surface-2: #efeaff;
-  --text: #0e0b24;
-  --muted: #5b5780;
-  --border: #ddd6fb;
-  --accent: #7c3aed; /* electric violet */
-  --accent-2: #0891b2; /* cyan highlight */
-  --accent-3: #a855f7; /* gradient mid-stop */
-  --ring: rgb(124 58 237 / 0.4);
-  --glow: rgb(124 58 237 / 0.2);
-  --dot: rgb(124 58 237 / 0.35); /* particle dots */
-  --grid: rgb(124 58 237 / 0.07); /* grid lines */
+  --surface-2: #eeeaff;
+  --text: #0f0b2a;
+  --muted: #5a5685;
+  --border: #dcd5fa;
+  --accent: #6d28d9;
+  --accent-2: #0891b2;
+  --accent-3: #db2777;
+  --ring: rgb(109 40 217 / 0.4);
+  --glow: rgb(219 39 119 / 0.18);
+  --dot: rgb(109 40 217 / 0.3);
+  --grid: rgb(109 40 217 / 0.06);
+
+  --aurora-1: rgb(167 139 250 / 0.55);
+  --aurora-2: rgb(34 211 238 / 0.4);
+  --aurora-3: rgb(244 114 182 / 0.4);
+  --mesh:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(167 139 250 / 0.28), transparent 60%),
+    radial-gradient(50rem 36rem at 95% 0%, rgb(34 211 238 / 0.18), transparent 60%),
+    radial-gradient(50rem 40rem at 50% 110%, rgb(244 114 182 / 0.18), transparent 60%);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #06050f; /* deep, rich background */
-  --surface: #0f0c22;
-  --surface-2: #171335;
-  --text: #efedff;
-  --muted: #a5a1cc;
-  --border: #2b2557;
-  --accent: #ff00aa;
+  --bg: #04060d;
+  --surface: #0b1020;
+  --surface-2: #121935;
+  --text: #eef0ff;
+  --muted: #9aa3cf;
+  --border: #232c55;
+  --accent: #8b5cf6;
   --accent-2: #22d3ee;
-  --accent-3: #c084fc;
+  --accent-3: #f472b6;
   --ring: rgb(139 92 246 / 0.55);
   --glow: rgb(139 92 246 / 0.3);
   --dot: rgb(167 139 250 / 0.5);
-  --grid: rgb(139 92 246 / 0.1);
+  --grid: rgb(139 92 246 / 0.09);
+
+  --aurora-1: rgb(139 92 246 / 0.35);
+  --aurora-2: rgb(34 211 238 / 0.2);
+  --aurora-3: rgb(244 114 182 / 0.22);
+  --mesh:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(99 102 241 / 0.25), transparent 60%),
+    radial-gradient(50rem 36rem at 95% 0%, rgb(34 211 238 / 0.12), transparent 60%),
+    radial-gradient(50rem 40rem at 50% 110%, rgb(236 72 153 / 0.14), transparent 60%);
   color-scheme: dark;
 }
 
-/* 3. THEME MAPPING — generates bg-bg, text-muted, border-border, etc. ----- */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -61,14 +69,12 @@
     "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Animation utilities (animate-float, animate-fade-up, animate-blink) */
 @theme {
   --animate-float: float 6s ease-in-out infinite;
   --animate-fade-up: fade-up 0.6s ease both;
   --animate-blink: blink 1s step-end infinite;
 }
 
-/* 4. BASE ------------------------------------------------------------------ */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -76,12 +82,55 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-bg text-text font-sans antialiased;
-    /* smooth theme toggling */
+    @apply text-text font-sans antialiased;
+    position: relative;
+    isolation: isolate;
+    background-color: var(--bg);
+    background-image: var(--mesh);
+    background-attachment: fixed;
+
     transition:
       background-color 0.35s ease,
       color 0.35s ease;
   }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 40% at 20% 30%, var(--aurora-1), transparent 70%),
+      radial-gradient(35% 35% at 80% 20%, var(--aurora-2), transparent 70%),
+      radial-gradient(40% 40% at 60% 85%, var(--aurora-3), transparent 70%);
+    filter: blur(40px);
+    animation: aurora-shift 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 75% 60% at 50% 30%,
+      #000 20%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 75% 60% at 50% 30%,
+      #000 20%,
+      transparent 100%
+    );
+  }
+
   h1,
   h2,
   h3,
@@ -96,9 +145,25 @@
   ::selection {
     background: var(--ring);
   }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--accent), var(--accent-3));
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
 
-/* 5. LAYOUT HELPERS -------------------------------------------------------- */
 @utility container-x {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
@@ -115,17 +180,17 @@
   @apply text-sm font-semibold uppercase tracking-widest text-accent;
 }
 
-/* 6. COMPONENTS ------------------------------------------------------------ */
-
-/* Plain surface card */
 @utility card {
-  @apply rounded-2xl border border-border bg-surface shadow-sm;
+  @apply rounded-2xl border border-border shadow-sm;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease;
 }
 
-/* Animated multi-stop gradient text */
 @utility text-gradient {
   background: linear-gradient(
     90deg,
@@ -141,19 +206,17 @@
   animation: gradient-shift 8s linear infinite;
 }
 
-/* Shared button base */
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
     duration-300 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
-/* Gradient button: ring shadow, sheen sweep, lift on hover */
 @utility btn-primary-custom {
   @apply btn relative isolate overflow-hidden text-white;
   background-image: linear-gradient(
     120deg,
     var(--accent),
-    var(--accent-3) 45%,
+    var(--accent-3) 50%,
     var(--accent-2)
   );
   background-size: 200% 100%;
@@ -197,7 +260,6 @@
   }
 }
 
-/* Glassmorphism ghost button */
 @utility btn-ghost-custom {
   @apply btn relative text-text;
   background: color-mix(in srgb, var(--surface) 55%, transparent);
@@ -223,11 +285,12 @@
   }
 }
 
-/* Rounded badge / tag */
 @utility chip-custom {
   @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium text-muted;
-  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
   border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   transition:
     translate 0.25s ease,
     color 0.25s ease,
@@ -242,12 +305,11 @@
   }
 }
 
-/* Form field with focus ring (works on input, textarea, select) */
 @utility input-custom {
   @apply w-full rounded-xl px-4 py-3 text-sm text-text;
-  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
   border: 1px solid var(--border);
-  outline: 2px solid transparent; /* visible in forced-colors mode */
+  outline: 2px solid transparent;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -277,7 +339,6 @@
   }
 }
 
-/* Backwards-compatible aliases (existing components keep working) */
 @utility btn-primary {
   @apply btn-primary-custom;
 }
@@ -291,14 +352,15 @@
   @apply input-custom;
 }
 
-/* 3D tilt card with lighting shine + glowing border.
-   effects.js sets --rx / --ry (tilt) and --mx / --my (cursor %). */
 @utility card-3d {
   --rx: 0deg;
   --ry: 0deg;
   --mx: 50%;
   --my: 50%;
-  @apply relative rounded-2xl bg-surface;
+  @apply relative rounded-2xl;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid var(--border);
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
@@ -308,7 +370,7 @@
     box-shadow 0.3s ease,
     border-color 0.3s ease,
     background-color 0.35s ease;
-  /* lighting shine */
+
   &::before {
     content: "";
     position: absolute;
@@ -324,7 +386,7 @@
     );
     transition: opacity 0.3s ease;
   }
-  /* glowing gradient border that follows the cursor */
+
   &::after {
     content: "";
     position: absolute;
@@ -337,8 +399,9 @@
     background: radial-gradient(
       280px circle at var(--mx) var(--my),
       var(--accent),
-      var(--accent-2) 40%,
-      transparent 70%
+      var(--accent-3) 35%,
+      var(--accent-2) 60%,
+      transparent 80%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -356,7 +419,7 @@
       0 30px 60px -28px var(--ring),
       0 0 40px -12px var(--glow);
     transition-duration:
-      0.12s, 0.3s, 0.3s, 0.3s, 0.35s; /* responsive while tracking */
+      0.12s, 0.3s, 0.3s, 0.3s, 0.35s;
   }
   &:hover::before,
   &:hover::after {
@@ -364,10 +427,8 @@
   }
 }
 
-/* 7. EFFECTS --------------------------------------------------------------- */
 @layer components {
-  /* Scroll progress bar — native scroll timeline, JS fallback via --scroll.
-     Markup: <div class="scroll-progress" aria-hidden="true"></div> */
+
   .scroll-progress {
     position: fixed;
     inset: 0 0 auto 0;
@@ -392,8 +453,6 @@
     }
   }
 
-  /* Ambient glow that follows the mouse (position set by effects.js).
-     Markup: <div class="mouse-glow" aria-hidden="true"></div> */
   .mouse-glow {
     position: fixed;
     left: 0;
@@ -409,9 +468,6 @@
     transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  /* Hero particle / grid network: drifting dots over a faded grid.
-     Markup: <div class="hero-particles" aria-hidden="true"></div> as the
-     first child of a position:relative hero section. */
   .hero-particles {
     position: absolute;
     inset: 0;
@@ -452,9 +508,6 @@
     background-size: 64px 64px;
   }
 
-  /* Floating gradient blob. Size, colour and blur come from utilities
-     (e.g. h-80 w-80 bg-violet-600/25 blur-[100px]); .blob adds the motion.
-     Add .blob-morph for a shape-shifting outline. */
   .blob {
     pointer-events: none;
     will-change: transform;
@@ -468,17 +521,12 @@
       blob-morph 20s ease-in-out infinite alternate;
   }
 
-  /* Magnetic: element drifts toward the cursor (effects.js sets --tx/--ty).
-     Uses `transform`, so it composes with Tailwind's translate utilities.
-     Markup: <a class="btn-primary-custom magnetic" data-strength="0.35"> */
   .magnetic {
     transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     will-change: transform;
   }
 
-  /* Infinite tech-stack marquee. Duplicate the items once inside the track.
-     <div class="marquee"><div class="marquee-track">…items… …copy…</div></div> */
   .marquee {
     overflow: hidden;
     -webkit-mask-image: linear-gradient(
@@ -514,9 +562,6 @@
     animation-play-state: paused;
   }
 
-  /* Scroll-triggered reveal. Native view() timeline where supported,
-     otherwise effects.js adds .is-visible via IntersectionObserver.
-     Direction helpers: .reveal-left  .reveal-right  .reveal-zoom */
   .reveal-left {
     --reveal-x: -40px;
     --reveal-y: 0px;
@@ -557,7 +602,17 @@
   }
 }
 
-/* 8. KEYFRAMES ------------------------------------------------------------- */
+@keyframes aurora-shift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(1.03);
+  }
+}
 @keyframes gradient-shift {
   to {
     background-position: 300% center;
@@ -584,7 +639,7 @@
 }
 @keyframes particles-drift {
   to {
-    background-position: 32px 64px; /* multiples of tile size = seamless */
+    background-position: 32px 64px;
   }
 }
 @keyframes particles-pulse {
@@ -637,9 +692,6 @@
   }
 }
 
-/* 9. RESPONSIVE & ACCESSIBILITY ------------------------------------------- */
-
-/* Small screens: lighter effects, faster marquee, smaller particle grid */
 @media (max-width: 640px) {
   .marquee-track {
     --marquee-duration: 22s;
@@ -654,9 +706,15 @@
   .blob {
     opacity: 0.8;
   }
+
+  body::before {
+    filter: blur(24px);
+  }
+  body {
+    background-attachment: scroll;
+  }
 }
 
-/* Touch devices: no hover-driven effects */
 @media (hover: none) {
   .mouse-glow {
     display: none;
@@ -672,7 +730,6 @@
   }
 }
 
-/* Windows high-contrast: keep controls visible */
 @media (forced-colors: active) {
   .btn-primary-custom,
   .btn-ghost-custom,
@@ -682,7 +739,6 @@
   }
 }
 
-/* Reduced motion: no looping or pointer-driven movement; content visible */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -695,7 +751,10 @@
     transition-duration: 0.01ms !important;
   }
   .scroll-progress {
-    animation-duration: auto !important; /* keep scroll-linked bar working */
+    animation-duration: auto !important;
+  }
+  body::before {
+    animation: none;
   }
   .mouse-glow {
     display: none;
@@ -729,7 +788,7 @@
     animation: none;
   }
 }
-/* Colourful name: gradient flows left to right */
+
 @keyframes name-flow {
   to {
     background-position: -200% 0;
