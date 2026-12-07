@@ -33,7 +33,7 @@ export default function Footer() {
     {
       name: 'Telegram',
       icon: FaTelegram,
-      url: profile.telegram || 'https://t.me/tsegazeab86',
+      url: profile.telegram || 'https://t.me/Tsegazzeab2020',
       hoverStyle: 'hover:bg-sky-500 hover:text-white hover:border-sky-300',
     },
     {
@@ -45,19 +45,19 @@ export default function Footer() {
     {
       name: 'YouTube',
       icon: FaYoutube,
-      url: profile.youtube || 'https://youtube.com',
+      url: profile.youtube || 'https://inspire tech',
       hoverStyle: 'hover:bg-red-600 hover:text-white hover:border-red-400',
     },
     {
       name: 'TikTok',
       icon: FaTiktok,
-      url: profile.tiktok || 'https://tiktok.com',
+      url: profile.tiktok || 'https://www.tiktok.com/@insppiretech2026',
       hoverStyle: 'hover:bg-gradient-to-r hover:from-cyan-500 hover:to-fuchsia-600 hover:text-white',
     },
     {
       name: 'Email',
       icon: Mail,
-      url: `mailto:${profile.email || 'tsegaye@example.com'}`,
+      url: `mailto:${profile.email || 'tsegazeab860@gmail.com'}`,
       hoverStyle: 'hover:bg-emerald-600 hover:text-white hover:border-emerald-400',
       isMail: true,
     },
@@ -73,7 +73,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-full p-[1.5px] bg-gradient-to-tr from-cyan-400 via-violet-500 to-fuchsia-500 shadow-md">
                 <img
-                  src="/images/ts.png"
+                  src="/images/1.jpg"
                   alt="Logo"
                   className="w-full h-full object-cover rounded-full bg-slate-950"
                 />

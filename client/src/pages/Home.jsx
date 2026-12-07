@@ -1,5 +1,7 @@
+
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+
 import PageTransition from '../components/PageTransition.jsx'
 import About from '../sections/About.jsx'
 import Contact from '../sections/Contact.jsx'
@@ -14,23 +16,57 @@ export default function Home() {
   const { hash } = useLocation()
 
   useEffect(() => {
-    if (!hash) return undefined
-    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 450)
-    return () => clearTimeout(t)
+    if (!hash) return
+
+    const timer = setTimeout(() => {
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 450)
+
+    return () => clearTimeout(timer)
   }, [hash])
 
   return (
     <PageTransition>
-      <Hero />
-    
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Education />
-      <Services />
-  
-      <Contact />
+      <main className="portfolio-home">
+        <div className="portfolio-glow portfolio-glow-one" />
+        <div className="portfolio-glow portfolio-glow-two" />
+
+        <section className="portfolio-section portfolio-hero">
+          <Hero />
+        </section>
+
+        <div className="portfolio-divider" />
+
+        <section className="portfolio-section" id="about">
+          <About />
+        </section>
+
+        <section className="portfolio-section" id="skills">
+          <Skills />
+        </section>
+
+        <section className="portfolio-section" id="projects">
+          <Projects />
+        </section>
+
+        <section className="portfolio-section" id="experience">
+          <Experience />
+        </section>
+
+        <section className="portfolio-section" id="education">
+          <Education />
+        </section>
+
+        <section className="portfolio-section" id="services">
+          <Services />
+        </section>
+
+        <section className="portfolio-section" id="contact">
+          <Contact />
+        </section>
+      </main>
     </PageTransition>
   )
 }

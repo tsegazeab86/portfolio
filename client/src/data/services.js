@@ -3,7 +3,7 @@ import { Code2, MonitorSmartphone, Server } from 'lucide-react'
 export const services = [
   {
     icon: Code2,
-    title: 'Full-Stack Development',
+    title: 'Mern-Stack Development',
     description: 'End-to-end MERN applications: React frontends, Express APIs, MongoDB data models, and deployment.',
     points: ['React + Node.js', 'Authentication', 'Deployment-ready code'],
   },

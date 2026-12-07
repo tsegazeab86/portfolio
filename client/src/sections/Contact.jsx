@@ -145,7 +145,7 @@ export default function Contact() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="name" className="text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                    Name <span className="text-cyan-500">*</span>
+                    Name <span className="text-cyan-500"></span>
                   </label>
                   <input
                     id="name"

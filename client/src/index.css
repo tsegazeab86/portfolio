@@ -21,9 +21,21 @@
   --aurora-2: rgb(34 211 238 / 0.4);
   --aurora-3: rgb(244 114 182 / 0.4);
   --mesh:
-    radial-gradient(60rem 40rem at 10% -10%, rgb(167 139 250 / 0.28), transparent 60%),
-    radial-gradient(50rem 36rem at 95% 0%, rgb(34 211 238 / 0.18), transparent 60%),
-    radial-gradient(50rem 40rem at 50% 110%, rgb(244 114 182 / 0.18), transparent 60%);
+    radial-gradient(
+      60rem 40rem at 10% -10%,
+      rgb(167 139 250 / 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 36rem at 95% 0%,
+      rgb(34 211 238 / 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 40rem at 50% 110%,
+      rgb(244 114 182 / 0.18),
+      transparent 60%
+    );
   color-scheme: light;
 }
 
@@ -46,9 +58,21 @@
   --aurora-2: rgb(34 211 238 / 0.2);
   --aurora-3: rgb(244 114 182 / 0.22);
   --mesh:
-    radial-gradient(60rem 40rem at 10% -10%, rgb(99 102 241 / 0.25), transparent 60%),
-    radial-gradient(50rem 36rem at 95% 0%, rgb(34 211 238 / 0.12), transparent 60%),
-    radial-gradient(50rem 40rem at 50% 110%, rgb(236 72 153 / 0.14), transparent 60%);
+    radial-gradient(
+      60rem 40rem at 10% -10%,
+      rgb(99 102 241 / 0.25),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 36rem at 95% 0%,
+      rgb(34 211 238 / 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 40rem at 50% 110%,
+      rgb(236 72 153 / 0.14),
+      transparent 60%
+    );
   color-scheme: dark;
 }
 
@@ -418,8 +442,7 @@
     box-shadow:
       0 30px 60px -28px var(--ring),
       0 0 40px -12px var(--glow);
-    transition-duration:
-      0.12s, 0.3s, 0.3s, 0.3s, 0.35s;
+    transition-duration: 0.12s, 0.3s, 0.3s, 0.3s, 0.35s;
   }
   &:hover::before,
   &:hover::after {
@@ -428,7 +451,6 @@
 }
 
 @layer components {
-
   .scroll-progress {
     position: fixed;
     inset: 0 0 auto 0;
@@ -812,4 +834,255 @@
   color: transparent;
   animation: name-flow 6s linear infinite;
   filter: drop-shadow(0 0 14px rgb(34 211 238 / 0.35));
+}
+body {
+  font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Poppins", sans-serif;
+}
+/* Marquee container */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 24px 0;
+}
+
+/* Moving row */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 48px;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Move right to left */
+.marquee-left {
+  animation: marqueeLeft 25s linear infinite;
+}
+
+/* Move left to right */
+.marquee-right {
+  animation: marqueeRight 25s linear infinite;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause when the user hovers */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Professional skills marquee */
+.skill-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0 24px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.skill-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.skill-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+/* First, third, and fifth categories */
+.skill-marquee-track.marquee-left {
+  animation: skills-scroll-left 32s linear infinite;
+}
+
+/* Second and fourth categories */
+.skill-marquee-track.marquee-right {
+  animation: skills-scroll-right 32s linear infinite;
+}
+
+@keyframes skills-scroll-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes skills-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause on hover */
+.skill-marquee:hover .skill-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skill-marquee-track.marquee-left,
+  .skill-marquee-track.marquee-right {
+    animation: none;
+  }
+}
+
+/* ========================================
+   DIAMOND SKILLS - HORIZONTAL MARQUEE
+======================================== */
+
+.diamond-marquee {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 30px 0;
+  isolation: isolate;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.diamond-marquee-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.diamond-marquee-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 38px;
+  padding: 16px 19px;
+}
+
+/* First, third, and fifth rows */
+.diamond-marquee-track.diamond-marquee-left {
+  animation: diamondScrollLeft 30s linear infinite;
+}
+
+/* Second and fourth rows */
+.diamond-marquee-track.diamond-marquee-right {
+  animation: diamondScrollRight 30s linear infinite;
+}
+
+/* Right to left */
+@keyframes diamondScrollLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Left to right */
+@keyframes diamondScrollRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause animation on hover */
+.diamond-marquee:hover .diamond-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .diamond-marquee {
+    padding: 24px 0;
+  }
+
+  .diamond-marquee-group {
+    gap: 25px;
+    padding: 14px 13px;
+  }
+
+  .diamond-marquee-track.diamond-marquee-left,
+  .diamond-marquee-track.diamond-marquee-right {
+    animation-duration: 24s;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .diamond-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
 }

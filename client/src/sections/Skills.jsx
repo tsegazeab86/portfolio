@@ -1,176 +1,251 @@
+
 import React from 'react'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, Code2 } from 'lucide-react'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { EmptyState, ErrorState, SkeletonGrid } from '../components/StateViews.jsx'
-import useFetch from '../hooks/useFetch'
-import { portfolioApi } from '../services/api'
-// Reliable SVG CDN endpoints for every technology (including Deployment platforms)
+
 const techMeta = {
-  // --- FRONTEND ---
-  'React.js': { icon: 'https://cdn.simpleicons.org/react/2088FF', color: 'text-cyan-500 dark:text-cyan-400', border: 'hover:border-cyan-500/80 hover:shadow-cyan-500/20' },
-  React: { icon: 'https://cdn.simpleicons.org/react/2088FF', color: 'text-cyan-500 dark:text-cyan-400', border: 'hover:border-cyan-500/80 hover:shadow-cyan-500/20' },
-  TypeScript: { icon: 'https://cdn.simpleicons.org/typescript/3178C6', color: 'text-blue-600 dark:text-blue-400', border: 'hover:border-blue-500/80 hover:shadow-blue-500/20' },
-  TS: { icon: 'https://cdn.simpleicons.org/typescript/3178C6', color: 'text-blue-600 dark:text-blue-400', border: 'hover:border-blue-500/80 hover:shadow-blue-500/20' },
-  JavaScript: { icon: 'https://cdn.simpleicons.org/javascript/F7DF1E', color: 'text-amber-500 dark:text-yellow-400', border: 'hover:border-yellow-500/80 hover:shadow-yellow-500/20' },
-  JS: { icon: 'https://cdn.simpleicons.org/javascript/F7DF1E', color: 'text-amber-500 dark:text-yellow-400', border: 'hover:border-yellow-500/80 hover:shadow-yellow-500/20' },
-  'Tailwind CSS': { icon: 'https://cdn.simpleicons.org/tailwindcss/06B6D4', color: 'text-sky-500 dark:text-sky-400', border: 'hover:border-sky-500/80 hover:shadow-sky-500/20' },
-  TailwindCSS: { icon: 'https://cdn.simpleicons.org/tailwindcss/06B6D4', color: 'text-sky-500 dark:text-sky-400', border: 'hover:border-sky-500/80 hover:shadow-sky-500/20' },
-  Tailwind: { icon: 'https://cdn.simpleicons.org/tailwindcss/06B6D4', color: 'text-sky-500 dark:text-sky-400', border: 'hover:border-sky-500/80 hover:shadow-sky-500/20' },
-  HTML5: { icon: 'https://cdn.simpleicons.org/html5/E34F26', color: 'text-orange-600 dark:text-orange-400', border: 'hover:border-orange-500/80 hover:shadow-orange-500/20' },
-  HTML: { icon: 'https://cdn.simpleicons.org/html5/E34F26', color: 'text-orange-600 dark:text-orange-400', border: 'hover:border-orange-500/80 hover:shadow-orange-500/20' },
-  CSS3: { icon: 'https://cdn.simpleicons.org/css3/1572B6', color: 'text-blue-500 dark:text-blue-400', border: 'hover:border-blue-500/80 hover:shadow-blue-500/20' },
-  CSS: { icon: 'https://cdn.simpleicons.org/css3/1572B6', color: 'text-blue-500 dark:text-blue-400', border: 'hover:border-blue-500/80 hover:shadow-blue-500/20' },
+  'React.js': {
+    icon: 'https://cdn.simpleicons.org/react/61DAFB',
+    color: 'text-cyan-500 dark:text-cyan-400',
+  },
+  JavaScript: {
+    icon: 'https://cdn.simpleicons.org/javascript/F7DF1E',
+    color: 'text-yellow-600 dark:text-yellow-400',
+  },
+  TypeScript: {
+    icon: 'https://cdn.simpleicons.org/typescript/3178C6',
+    color: 'text-blue-600 dark:text-blue-400',
+  },
+  'Tailwind CSS': {
+    icon: 'https://cdn.simpleicons.org/tailwindcss/06B6D4',
+    color: 'text-cyan-600 dark:text-cyan-400',
+  },
+  HTML5: {
+    icon: 'https://cdn.simpleicons.org/html5/E34F26',
+    color: 'text-orange-600 dark:text-orange-400',
+  },
+  CSS3: {
+    icon: 'https://cdn.simpleicons.org/css3/1572B6',
+    color: 'text-blue-600 dark:text-blue-400',
+  },
+  'Node.js': {
+    icon: 'https://cdn.simpleicons.org/nodedotjs/5FA04E',
+    color: 'text-green-600 dark:text-green-400',
+  },
+  'Express.js': {
+    icon: 'https://cdn.simpleicons.org/express/888888',
+    color: 'text-slate-700 dark:text-slate-200',
+  },
+  PHP: {
+    icon: 'https://cdn.simpleicons.org/php/777BB4',
+    color: 'text-indigo-500 dark:text-indigo-400',
+  },
+  Python: {
+    icon: 'https://cdn.simpleicons.org/python/3776AB',
+    color: 'text-blue-600 dark:text-blue-400',
+  },
+  MongoDB: {
+    icon: 'https://cdn.simpleicons.org/mongodb/47A248',
+    color: 'text-green-600 dark:text-green-400',
+  },
+  MySQL: {
+    icon: 'https://cdn.simpleicons.org/mysql/4479A1',
+    color: 'text-blue-600 dark:text-blue-400',
+  },
+  PostgreSQL: {
+    icon: 'https://cdn.simpleicons.org/postgresql/4169E1',
+    color: 'text-indigo-600 dark:text-indigo-400',
+  },
+  Vercel: {
+    icon: 'https://cdn.simpleicons.org/vercel/FFFFFF',
+    color: 'text-slate-800 dark:text-white',
+  },
+  Render: {
+    icon: 'https://cdn.simpleicons.org/render/46E3B7',
+    color: 'text-teal-600 dark:text-teal-300',
+  },
+  Firebase: {
+    icon: 'https://cdn.simpleicons.org/firebase/DD2C00',
+    color: 'text-orange-600 dark:text-orange-400',
+  },
+  Netlify: {
+    icon: 'https://cdn.simpleicons.org/netlify/00C7B7',
+    color: 'text-teal-600 dark:text-teal-300',
+  },
+  Git: {
+    icon: 'https://cdn.simpleicons.org/git/F05032',
+    color: 'text-red-600 dark:text-red-400',
+  },
+  GitHub: {
+    icon: 'https://cdn.simpleicons.org/github/181717',
+    color: 'text-slate-800 dark:text-white',
+  },
+  XAMPP: {
+    icon: 'https://cdn.simpleicons.org/xampp/FB7A24',
+    color: 'text-orange-600 dark:text-orange-400',
+  },
+}
 
-  // --- BACKEND ---
-  Python: { icon: 'https://cdn.simpleicons.org/python/3776AB', color: 'text-yellow-500 dark:text-yellow-300', border: 'hover:border-yellow-500/80 hover:shadow-yellow-500/20' },
-  'Node.js': { icon: 'https://cdn.simpleicons.org/nodedotjs/5FA04E', color: 'text-emerald-600 dark:text-emerald-400', border: 'hover:border-emerald-500/80 hover:shadow-emerald-500/20' },
-  Node: { icon: 'https://cdn.simpleicons.org/nodedotjs/5FA04E', color: 'text-emerald-600 dark:text-emerald-400', border: 'hover:border-emerald-500/80 hover:shadow-emerald-500/20' },
-  'Express.js': { icon: 'https://cdn.simpleicons.org/express/000000', darkInvert: true, color: 'text-slate-700 dark:text-slate-200', border: 'hover:border-violet-500/80 hover:shadow-violet-500/20' },
-  Express: { icon: 'https://cdn.simpleicons.org/express/000000', darkInvert: true, color: 'text-slate-700 dark:text-slate-200', border: 'hover:border-violet-500/80 hover:shadow-violet-500/20' },
-  PHP: { icon: 'https://cdn.simpleicons.org/php/777BB4', color: 'text-indigo-600 dark:text-indigo-400', border: 'hover:border-indigo-500/80 hover:shadow-indigo-500/20' },
+const skillGroups = [
+  {
+    category: 'Frontend Development',
+    description: 'Building modern and responsive user interfaces',
+    skills: [
+      'HTML5',
+      'CSS3',
+      'React.js',
+      'JavaScript',
+      'TypeScript',
+      'Tailwind CSS',
+    ],
+  },
+  {
+    category: 'Backend Development',
+    description: 'Building APIs and application logic',
+    skills: ['Node.js', 'Express.js', 'PHP', 'Python'],
+  },
+  {
+    category: 'Database Technologies',
+    description: 'Managing and organizing application data',
+    skills: ['MongoDB', 'MySQL', 'PostgreSQL'],
+  },
+  {
+    category: 'Deployment Platforms',
+    description: 'Deploying applications to the web',
+    skills: ['Vercel', 'Render', 'Firebase', 'Netlify'],
+  },
+  {
+    category: 'Developer Tools',
+    description: 'Tools for version control and development',
+    skills: ['Git', 'GitHub', 'XAMPP'],
+  },
+]
 
-  // --- DATABASE ---
-  MongoDB: { icon: 'https://cdn.simpleicons.org/mongodb/47A248', color: 'text-emerald-500 dark:text-emerald-400', border: 'hover:border-emerald-500/80 hover:shadow-emerald-500/20' },
-  MySQL: { icon: 'https://cdn.simpleicons.org/mysql/4479A1', color: 'text-blue-600 dark:text-amber-500', border: 'hover:border-amber-500/80 hover:shadow-amber-500/20' },
-  PostgreSQL: { icon: 'https://cdn.simpleicons.org/postgresql/4169E1', color: 'text-sky-600 dark:text-sky-400', border: 'hover:border-sky-500/80 hover:shadow-sky-500/20' },
-  Postgres: { icon: 'https://cdn.simpleicons.org/postgresql/4169E1', color: 'text-sky-600 dark:text-sky-400', border: 'hover:border-sky-500/80 hover:shadow-sky-500/20' },
+function DiamondCard({ name }) {
+  const meta = techMeta[name]
 
-  // --- DEPLOYMENT PLATFORMS ---
-  Vercel: { icon: 'https://cdn.simpleicons.org/vercel/000000', darkInvert: true, color: 'text-slate-900 dark:text-white', border: 'hover:border-slate-500/80 hover:shadow-slate-500/20' },
-  Render: { icon: 'https://cdn.simpleicons.org/render/000000', darkInvert: true, color: 'text-cyan-600 dark:text-cyan-300', border: 'hover:border-cyan-500/80 hover:shadow-cyan-500/20' },
-  Firebase: { icon: 'https://cdn.simpleicons.org/firebase/DD2C00', color: 'text-amber-500 dark:text-amber-400', border: 'hover:border-amber-500/80 hover:shadow-amber-500/20' },
-  Netlify: { icon: 'https://cdn.simpleicons.org/netlify/00C7B7', color: 'text-teal-600 dark:text-teal-300', border: 'hover:border-teal-500/80 hover:shadow-teal-500/20' },
+  return (
+    <div className="diamond-skill-item group relative flex shrink-0 items-center justify-center">
+      {/* Diamond shape */}
+      <div className="diamond-skill-frame relative flex h-24 w-24 rotate-45 items-center justify-center rounded-2xl border border-cyan-500/30 bg-white shadow-lg shadow-cyan-500/10 transition-all duration-300 group-hover:scale-110 group-hover:border-cyan-400 group-hover:shadow-xl group-hover:shadow-cyan-500/25 dark:border-slate-700 dark:bg-slate-900 sm:h-28 sm:w-28">
+        {/* Keep the icon and label upright */}
+        <div className="-rotate-45 flex flex-col items-center justify-center gap-2">
+          {meta ? (
+            <img
+              src={meta.icon}
+              alt={`${name} logo`}
+              loading="lazy"
+              className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+              onError={(event) => {
+                event.currentTarget.onerror = null
+                event.currentTarget.src =
+                  'https://cdn.simpleicons.org/codefactor'
+              }}
+            />
+          ) : (
+            <Code2 size={30} className="text-cyan-500" />
+          )}
 
-  // --- TOOLS & LOCAL SERVERS ---
-  XAMPP: { icon: 'https://cdn.simpleicons.org/xampp/FB7A24', color: 'text-orange-500 dark:text-orange-400', border: 'hover:border-orange-500/80 hover:shadow-orange-500/20' },
-  'Git & GitHub': { icon: 'https://cdn.simpleicons.org/github/181717', darkInvert: true, color: 'text-slate-800 dark:text-slate-200', border: 'hover:border-red-500/80 hover:shadow-red-500/20' },
-  Git: { icon: 'https://cdn.simpleicons.org/git/F05032', color: 'text-red-500 dark:text-red-400', border: 'hover:border-red-500/80 hover:shadow-red-500/20' },
-  GitHub: { icon: 'https://cdn.simpleicons.org/github/181717', darkInvert: true, color: 'text-slate-800 dark:text-slate-200', border: 'hover:border-slate-500/80 hover:shadow-slate-500/20' },
+          <span
+            className={`max-w-[86px] truncate text-center font-mono text-[10px] font-bold sm:text-xs ${
+              meta?.color || 'text-cyan-500'
+            }`}
+          >
+            {name}
+          </span>
+        </div>
+
+        {/* Subtle hover glow */}
+        <div className="pointer-events-none absolute -inset-1 -z-10 rounded-2xl bg-gradient-to-br from-cyan-400/20 via-violet-500/10 to-fuchsia-500/20 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100" />
+      </div>
+    </div>
+  )
 }
 
 export default function Skills() {
-  const { data, loading, error, refetch } = useFetch(portfolioApi.getSkills)
-
-  // Explicit dataset ensuring Deployment platforms are always present
-  const skillGroups = (data && data.length > 0) ? data : [
-    {
-      category: 'Frontend',
-      skills: [{ name: 'React.js' }, { name: 'JavaScript' }, { name: 'Tailwind CSS' }, { name: 'HTML5' }, { name: 'CSS3' }]
-    },
-    {
-      category: 'Backend',
-      skills: [{ name: 'Node.js' }, { name: 'Express.js' }, { name: 'PHP' }, { name: 'Python' }]
-    },
-    {
-      category: 'Database',
-      skills: [{ name: 'MongoDB' }, { name: 'MySQL' }, { name: 'PostgreSQL' }]
-    },
-    {
-      category: 'Deployment',
-      skills: [{ name: 'Vercel' }, { name: 'Render' }, { name: 'Firebase' }, { name: 'Netlify' }]
-    },
-    {
-      category: 'Tools & Local Servers',
-      skills: [{ name: 'XAMPP' }, { name: 'Git & GitHub' }]
-    }
-  ]
-
   return (
-    <section id="skills" className="relative py-24 bg-slate-50 dark:bg-[#070a12] text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-hidden">
-      
-      {/* Ambient Background Glows */}
-      <div className="absolute top-1/3 -left-20 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-[160px] pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-violet-500/10 dark:bg-violet-500/15 rounded-full blur-[160px] pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none -z-10" />
+    <section
+      id="skills"
+      className="relative overflow-hidden bg-slate-50 py-24 text-slate-900 transition-colors duration-500 dark:bg-[#070a12] dark:text-slate-100"
+    >
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-32 top-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-[140px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
+      <div className="pointer-events-none absolute -right-32 bottom-20 h-96 w-96 rounded-full bg-violet-500/10 blur-[140px]" />
+
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800b_1px,transparent_1px),linear-gradient(to_bottom,#8080800b_1px,transparent_1px)] bg-[size:36px_36px]" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-10">
+        {/* Main heading */}
+        <div className="mb-16 text-center">
           <SectionHeading
-            eyebrow="Tech Stack & Skills"
-            title="Technologies & Engineering Toolkit"
-            description="Modern frontends, scalable backends, database architectures, local servers, and cloud deployment platforms."
+            eyebrow="My Expertise"
+            title="Technologies & Skills"
+            description="The technologies and tools I use to build modern, responsive, and scalable web applications."
           />
         </div>
 
-        {/* State Views */}
-        {loading && <SkeletonGrid count={4} className="h-72" />}
-        {error && <ErrorState message={error} onRetry={refetch} />}
-        {!loading && !error && !skillGroups?.length && <EmptyState message="Skills will appear here once added." />}
+        {/* Skill categories */}
+        <div className="flex flex-col gap-14">
+          {skillGroups.map((group, index) => {
+            const direction =
+              index % 2 === 0
+                ? 'diamond-marquee-left'
+                : 'diamond-marquee-right'
 
-        {/* DIAMOND RHOMBUS SKILLS LAYOUT */}
-        {!loading && !error && skillGroups?.length > 0 && (
-          <div className="flex flex-col gap-16 items-center">
-            {skillGroups.map((group, gi) => (
-              <Reveal key={group.category || gi} delay={gi * 0.1} className="w-full text-center">
-                
-                {/* Category Header */}
-                <div className="flex items-center justify-center gap-3 mb-12">
-                  <span className="h-[1px] w-16 bg-gradient-to-r from-transparent via-cyan-500/50 to-cyan-500" />
-                  <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight flex items-center gap-2 uppercase font-mono">
-                    <Sparkles size={18} className="text-cyan-500 animate-pulse" />
-                    <span>{group.category}</span>
-                  </h3>
-                  <span className="h-[1px] w-16 bg-gradient-to-l from-transparent via-cyan-500/50 to-cyan-500" />
+            return (
+              <Reveal
+                key={group.category}
+                delay={index * 0.08}
+                className="w-full"
+              >
+                {/* Category heading */}
+                <div className="mb-8 flex flex-col items-center gap-2 text-center">
+                  <div className="flex items-center justify-center gap-3">
+                    <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-500 sm:w-16" />
+
+                    <h3 className="flex items-center gap-2 text-base font-black uppercase tracking-tight sm:text-2xl">
+                      <Sparkles
+                        size={18}
+                        className="shrink-0 text-cyan-500"
+                      />
+                      {group.category}
+                    </h3>
+
+                    <span className="h-px w-8 bg-gradient-to-l from-transparent to-cyan-500 sm:w-16" />
+                  </div>
+
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    {group.description}
+                  </p>
                 </div>
 
-                {/* Horizontal Diamond Cards Container */}
-                <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 py-4">
-                  {group.skills?.map((skill) => {
-                    const meta = techMeta[skill.name] || {
-                      icon: 'https://cdn.simpleicons.org/codefactor',
-                      color: 'text-cyan-600 dark:text-cyan-400',
-                      border: 'hover:border-cyan-500/80 hover:shadow-cyan-500/20',
-                    }
-
-                    return (
-                      <div key={skill._id || skill.name} className="group relative flex items-center justify-center py-2">
-                        
-                        {/* ROTATED DIAMOND CARD FRAME (rotate-45) */}
-                        <div
-                          className={`relative w-24 h-24 sm:w-28 sm:h-28 rotate-45 rounded-2xl 
-                            bg-white dark:bg-[#0b0f19] 
-                            border border-slate-200 dark:border-slate-800 
-                            shadow-lg shadow-slate-200/50 dark:shadow-slate-950/50 
-                            backdrop-blur-xl transition-all duration-300 
-                            group-hover:scale-110 group-hover:-translate-y-2 
-                            ${meta.border} flex items-center justify-center cursor-pointer`}
-                        >
-                          
-                          {/* INNER CONTENT ROTATED BACK (-rotate-45) */}
-                          <div className="-rotate-45 flex flex-col items-center justify-center text-center gap-1.5 p-2 select-none w-full">
-                            <img
-                              src={meta.icon}
-                              alt={skill.name}
-                              className={`w-7 h-7 sm:w-8 sm:h-8 object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform ${
-                                meta.darkInvert ? 'dark:invert' : ''
-                              }`}
-                              onError={(e) => {
-                                e.target.onerror = null
-                                e.target.src = 'https://cdn.simpleicons.org/codefactor'
-                              }}
-                            />
-                            <span className={`text-[11px] sm:text-xs font-mono font-extrabold tracking-tight ${meta.color} group-hover:scale-105 transition-transform truncate max-w-[80px]`}>
-                              {skill.name}
-                            </span>
-                          </div>
-
-                          {/* Outer Diamond Glow */}
-                          <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-cyan-500/0 via-indigo-500/10 to-fuchsia-500/0 opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-500 pointer-events-none" />
-                        </div>
-
+                {/* Horizontal animated marquee */}
+                <div className="diamond-marquee">
+                  <div
+                    className={`diamond-marquee-track ${direction}`}
+                  >
+                    {[0, 1].map((copy) => (
+                      <div
+                        key={copy}
+                        className="diamond-marquee-group"
+                        aria-hidden={copy === 1 ? 'true' : undefined}
+                      >
+                        {group.skills.map((name, skillIndex) => (
+                          <DiamondCard
+                            key={`${copy}-${skillIndex}-${name}`}
+                            name={name}
+                          />
+                        ))}
                       </div>
-                    )
-                  })}
+                    ))}
+                  </div>
                 </div>
-
               </Reveal>
-            ))}
-          </div>
-        )}
-
+            )
+          })}
+        </div>
       </div>
     </section>
   )

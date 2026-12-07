@@ -179,14 +179,14 @@ export default function App() {
                 className="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-indigo-600 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 shadow-xl shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
               >
                 <Eye className="w-4 h-4 text-cyan-200 group-hover:scale-110 transition-transform" />
-                <span>Explore Projects</span>
+                <span>Explore Projec  ts</span>
               </a>
 
             
 
               <a
-                href="/cv/Tsega-Zeab-CV.pdf"
-                download="Tsega-Zeab-CV.pdf"
+                href="/cv/Tsegish-cv.pdf"
+                download="Tsegish-cv.pdf"
                 className="group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm text-white 
                   bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 
                   shadow-lg shadow-violet-600/20 hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto"

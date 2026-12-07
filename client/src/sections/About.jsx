@@ -3,16 +3,11 @@ import {
   Code2, 
   GraduationCap, 
   MapPin, 
-  Terminal, 
-  ShieldCheck, 
-  Sparkle, 
   BookOpen, 
   X, 
   Sparkles, 
   ChevronRight, 
-  Award,
-  Calendar,
-  Briefcase
+  Calendar
 } from 'lucide-react'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
@@ -42,11 +37,10 @@ const facts = [
 // Modal Gallery Images List
 const journeyImages = [
   { src: '/images/t1.png', caption: 'Mern-Stack Developer Profile' },
-  { src: '/images/t2.jpg', caption: 'Coding & System Architecture' },
-  { src: '/images/gjbh.png', caption: 'CS Student @ Injibara University' },
-  { src: '/images/t4.jpg', caption: 'Injibara University' },
+  { src: '/images/t11.jpg', caption: 'Coding & System Architecture' },
+  { src: '/images/gem2.png', caption: 'CS Student @ Injibara University' },
+  { src: '/images/gem3.jpg', caption: 'Injibara University' },
   { src: '/images/t5.jpg', caption: 'I am into coding' },
-
 ]
 
 export default function About() {
@@ -60,7 +54,7 @@ export default function About() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         <div className="text-left mb-12">
-          <SectionHeading eyebrow="About me" title="Developer, Student & Problem Solver" />
+          <SectionHeading eyebrow="About me" title=" Student & Passionate in to fullstack developer" />
         </div>
         
         <div className="grid gap-12 lg:grid-cols-12 items-center text-left">
@@ -78,12 +72,11 @@ export default function About() {
                 {/* HUD Geometric Corner Accents */}
                 <div className="absolute top-0 right-0 h-10 w-10 border-t-2 border-r-2 border-cyan-500 rounded-tr-3xl" />
                 <div className="absolute bottom-0 left-0 h-10 w-10 border-b-2 border-l-2 border-violet-500 rounded-bl-3xl" />
- 
 
                 {/* Image Frame */}
                 <div className="relative w-full aspect-[4/3.8] rounded-2xl overflow-hidden group/img border border-slate-200 dark:border-slate-800/80 bg-slate-950 shadow-inner mb-4">
                   <img
-                    src="/images/t3.png"
+                    src="/images/gem1.png"
                     alt={profile.name || "Tsegaye Mekonnen"}
                     className="w-full h-full object-cover object-left-top transition-transform duration-700 ease-out group-hover/img:scale-105"
                   />
@@ -93,13 +86,7 @@ export default function About() {
 
                   {/* Atmospheric Bottom Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
-
-                  {/* HUD Overlays */}
-                  <div className="absolute inset-0 p-3 flex flex-col justify-between font-mono text-[10px] pointer-events-none">
-                   
-                  </div>
                 </div>
- 
 
               </div>
             </div>
@@ -158,7 +145,7 @@ export default function About() {
                   </div>
                   <div className="text-left">
                     <h4 className="text-base font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-cyan-500 transition-colors flex items-center gap-2">
-                      <span>Read My Academic & Tech Journey</span>
+                      <span>About Me</span>
                       <Sparkles size={16} className="text-amber-400 animate-pulse" />
                     </h4>
                     <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
@@ -178,7 +165,7 @@ export default function About() {
         </div>
       </div>
 
-      {/* RESTRUCTURED FULL JOURNEY MODAL WITH LEFT-TO-RIGHT MARQUEE CAROUSEL */}
+      {/* FULL JOURNEY MODAL WITH LEFT-TO-RIGHT MARQUEE CAROUSEL */}
       {isJourneyOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in">
           <div className="relative w-full max-w-4xl max-h-[90vh] bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-800 dark:text-slate-200">
@@ -209,7 +196,7 @@ export default function About() {
             {/* Modal Scrollable Container */}
             <div className="overflow-y-auto p-6 sm:p-8 space-y-8 font-sans">
               
-              {/* INFINITE MARQUEE CAROUSEL (LEFT TO RIGHT SCROLL) */}
+              {/* INFINITE MARQUEE CAROUSEL */}
               <div className="w-full bg-slate-100/80 dark:bg-slate-900/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden relative">
                 <div className="mb-3 text-center">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-bold flex items-center justify-center gap-2">
@@ -243,23 +230,36 @@ export default function About() {
               {/* TIMELINE LIST */}
               <div className="space-y-8">
                 
-                {/* 1. HIGH SCHOOL FOUNDATION */}
+                {/* 1. PERSONAL ORIGIN & HIGH SCHOOL FOUNDATION */}
                 <div className="relative pl-8 border-l-2 border-cyan-500/40 group">
-                  <span className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-cyan-500 border-4 border-white dark:border-[#0b0f19] shadow-sm" />
+                  <span className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-cyan-500 border-4 border-white dark:border-[#0b0f19] shadow-sm group-hover:scale-125 transition-transform duration-300" />
+
+                  {/* Personal Origin & Summary Box */}
+                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm mb-4">
+                    <p className="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-3">
+                      I am <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500">Tsegaye Mekonnen</span>, a Computer Science student at Injibara University, Ethiopia. My journey into tech began with a simple curiosity about how websites work, and it quickly grew into a burning passion for creating digital experiences that are both functional and beautiful.
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      As a full-stack engineer, I specialize in building responsive frontend interfaces with <span className="font-semibold text-cyan-600 dark:text-cyan-400">React.js, Vite, and Tailwind CSS</span>, coupled with robust, scalable backends built using <span className="font-semibold text-indigo-600 dark:text-indigo-400">Node.js, Express, PHP, MySQL, and Firebase</span>.
+                    </p>
+                  </div>
+
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <h4 className="font-extrabold text-base sm:text-lg text-slate-900 dark:text-slate-100">
+                    <h4 className="font-extrabold text-base sm:text-lg text-slate-900 dark:text-slate-100 group-hover:text-cyan-500 transition-colors">
                       Secondary & High School Academic Foundations
                     </h4>
                     <span className="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-bold border border-cyan-500/20">
                       High School Era
                     </span>
                   </div>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-                    <Calendar size={13} className="text-cyan-500" />
-                    <span>Focus: Mathematics, Physics & Chemistry</span>
+
+                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
+                    <Calendar size={13} className="text-cyan-500 shrink-0" />
+                    <span>Focus: Mathematics, Physics, Chemistry</span>
                   </p>
+
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Developed a strong passion for technology, mathematics, and structured logic during secondary school. Built fundamental analytical skills that established the groundwork for higher education in Computer Science.
+                    Developed a strong passion for technology, mathematics, and structured logic during secondary school. Built fundamental analytical skills and problem-solving habits that established the groundwork for higher education in Computer Science and software engineering.
                   </p>
                 </div>
 
@@ -340,7 +340,7 @@ export default function About() {
         </div>
       )}
 
-      {/* MARQUEE REVERSE KEYFRAMES (LEFT TO RIGHT SCROLLING) */}
+      {/* MARQUEE REVERSE KEYFRAMES */}
       <style>{`
         @keyframes marquee-reverse {
           0% { transform: translateX(-50%); }
